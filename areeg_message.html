@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى أريج ❤️</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 50% 15%,#49213d 0,#211326 42%,#090910 100%);display:grid;place-items:center;overflow-x:hidden;padding:24px}
+.card{width:min(680px,100%);padding:36px 26px;border:1px solid #d69ab955;border-radius:26px;background:#ffffff0b;backdrop-filter:blur(12px);box-shadow:0 20px 70px #0008;text-align:center;position:relative;z-index:2}
+.heart{font-size:42px;animation:pulse 1.6s infinite;display:inline-block;filter:drop-shadow(0 0 15px #ff5b9d)}h1{font-size:clamp(30px,7vw,48px);margin:12px 0;color:#ffd3e4} .sub{color:#e8b8cf;margin-bottom:28px;font-size:15px}
+#message{font-size:clamp(16px,3.8vw,19px);line-height:2.15;text-align:right;white-space:pre-line;min-height:280px;color:#fff0f6}
+button{border:0;border-radius:30px;padding:13px 28px;margin-top:25px;background:linear-gradient(90deg,#d94d88,#a83269);color:white;font-size:16px;cursor:pointer;box-shadow:0 8px 25px #c13b7755}
+.footer{margin-top:24px;color:#d8a9bf;font-size:14px}.float{position:fixed;bottom:-40px;color:#ff8bb9;opacity:.5;animation:rise linear infinite;z-index:1;pointer-events:none}
+@keyframes pulse{50%{transform:scale(1.16)}}@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@media(max-width:480px){.card{padding:28px 20px}#message{min-height:360px}}
+</style></head>
+<body>
+<div class="card">
+<div class="heart">♥</div>
+<h1>إلى أريج</h1>
+<div class="sub">في كلام نفسي يوصلك من قلبي ❤️</div>
+<div id="message">اضغطي على الزر علشان تقرئي رسالتي...</div>
+<button id="start">افتحي رسالتي ❤️</button>
+<div class="footer">بكل الود والاهتمام</div>
+</div>
+<script>
+const text = `عارف إن الفترة دي ممكن تكون مشاعرك ملخبطة، وإن جواكي حاجات كتير مش عارفة تعبّري عنها أو حتى تفهميها، ومش هطلب منك تكوني كويسة طول الوقت، ولا هضغط عليكي عشان تحسي بحاجة معينة.
+
+بس عايزك تعرفي إن وجودك لسه فارق معايا، وإنك مش شخص عادي بالنسبالي عشان أتعامل مع وجودك كأنه شيء عابر.
+
+أنا مش عايزك تكوني معايا لمجرد إننا متعودين على بعض، أنا عايزك تكوني معايا وإنتِ مرتاحة، ومبسوطة، وحاسة إنك متقدرة ومفهومة.
+
+نفسي نرجع نتكلم من قلبنا، ونضحك على أبسط الحاجات، ونهتم بتفاصيل بعض زي زمان، ونبني بينا إحساس أجمل وأقوى من أي وقت فات.
+
+مش مستني منك وعود ولا كلام كبير، كل اللي بتمناه إننا نكون صريحين مع بعض، وندي لبعض فرصة نفهم إحنا حاسين بإيه.
+
+وأياً كان اللي جواكي، مشاعرك مهمة عندي، وإنتِ تستاهلي كل الحب والاهتمام والراحة.
+
+أنتِ أريج، وليكي مكانة خاصة جداً عندي. ❤️`;
+let timer;
+document.getElementById('start').addEventListener('click',()=>{
+ clearInterval(timer);const box=document.getElementById('message');box.textContent='';let i=0;
+ timer=setInterval(()=>{box.textContent+=text[i++];if(i>=text.length)clearInterval(timer)},38);
+ document.getElementById('start').textContent='❤️';
+});
+for(let i=0;i<18;i++){const h=document.createElement('div');h.className='float';h.textContent=Math.random()>.5?'♥':'♡';h.style.left=Math.random()*100+'vw';h.style.animationDuration=(8+Math.random()*12)+'s';h.style.animationDelay=(-Math.random()*18)+'s';h.style.fontSize=(14+Math.random()*22)+'px';document.body.appendChild(h)}
+</script></body></html>
